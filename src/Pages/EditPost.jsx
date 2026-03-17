@@ -20,8 +20,11 @@ function EditPost() {
         }
     }, [slug, navigate])
   return post ? (
-    <div className='py-8'>
+    <div className=' bg-gray-800 min-h-screen pt-40 pb-10'>
         <Container>
+            <h2 className="text-2xl md:text-3xl font-semibold text-white mb-6">
+              ✏️ Edit Your Story
+            </h2>
             <PostForm post={post}/>
         </Container>
     </div>

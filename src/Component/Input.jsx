@@ -11,7 +11,7 @@ import React , { useId }from 'react'
     return (
         <div className='w-full '>
             {label && <label
-            className='inline-block pl-1 mb-1'
+            className='inline-block  text-white pl-1 mb-1'
             htmlFor={id}>
                 {label}
                 </label>}

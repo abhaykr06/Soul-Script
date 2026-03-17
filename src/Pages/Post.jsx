@@ -23,6 +23,11 @@ export default function Post() {
         } else navigate("/");
     }, [slug, navigate]);
 
+
+    const editPost = () => {
+    navigate(`/edit-post/${post.$id}`)
+}
+
     const deletePost = () => {
         appwriteService.deletePost(post.$id).then((status) => {
             if (status) {
@@ -32,36 +37,66 @@ export default function Post() {
         });
     };
 
+
+
     return post ? (
-        <div className="py-8">
+        <div className="pt-40 pb-10 bg-gray-900 min-h-screen"> 
+            {/* 🔹 Added light background to make content stand out */}
             <Container>
-                <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
+                <div className="w-full flex  mb-10 relative rounded-2xl overflow-hidden shadow-xl bg-white">
+                    
+                    {/* 🔹 Wrapped image in card-style container with shadow for modern look */}
                     <img
                         src={appwriteService.getFileUrl(post.featureImage)}
                         alt={post.title}
-                        className="rounded-xl w-full max-h-[400px] object-cover"
+                        // className="w-full max-h-[500px] object-contain mx-auto rounded-t-xl"
+                         className="w-full h-[60vh] object-cover"
                     />
+                    {/* 🔹 Increased max height, used object-cover to avoid stretching, rounded top corners */}
+                    <div className="absolute inset-0 bg-black/50"></div>
 
+                    {/* 🔹 TITLE ON IMAGE */}
+                    <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+    
+                        <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
+                            {post.title}
+                        </h1>
+    
+                    </div>
                     {isAuthor && (
-                        <div className="absolute right-6 top-6">
+                        <div className="absolute right-6 top-6 flex space-x-3">
+                            {/* 🔹 Grouped buttons with spacing */}
                             <Link to={`/edit-post/${post.$id}`}>
-                                <Button bgColor="bg-green-500" className="mr-3">
+                                <Button
+                                    //className="bg-green-600 text-white font-bold py-2 px-4 transition-transform duration-300 ease-in-out hover:bg-green-700 hover:scale-105 hover:shadow-lg rounded-lg"
+                                    className="bg-white/20 backdrop-blur px-4 py-2 rounded-full text-white hover:bg-white hover:text-black transition"
+                                    onClick={editPost}
+                                >
                                     Edit
                                 </Button>
+                                {/* 🔹 Green button with bold text, hover pop effect */}
                             </Link>
-                            <Button bgColor="bg-red-500" onClick={deletePost}>
+                            <Button
+                                className="bg-red-600 text-white font-bold py-2 px-4 transition-transform duration-300 ease-in-out hover:bg-red-700 hover:scale-105 hover:shadow-lg rounded-lg"
+                                onClick={deletePost}
+                            >
                                 Delete
                             </Button>
+                            {/* 🔹 Red button with same hover effect for consistency */}
                         </div>
                     )}
                 </div>
-                <div className="w-full mb-6">
-                    <h1 className="text-2xl font-bold">{post.title}</h1>
-                </div>
-                <div className="browser-css">
+
+                
+
+                <div className="max-w-3xl mx-auto bg-gray-800 p-8 rounded-xl shadow-lg">
+                    <div className="prose prose-invert text-white prose-lg leading-relaxed">
                     {parse(post.content)}
                     </div>
+                </div>
+                {/* 🔹 Used Tailwind Typography plugin classes (prose) for clean readable text */}
             </Container>
         </div>
     ) : null;
+
 }
