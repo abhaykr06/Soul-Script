@@ -163,7 +163,7 @@ This project is licensed under the **MIT License**.
 ## 👨‍💻 Author
 
 **Abhay Kumar**
-
+* Live: https://soul-script-app.vercel.app/
 * GitHub: https://github.com/abhaykr06
 * LinkedIn: https://linkedin.com/in/abhaykumar06
 
